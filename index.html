@@ -75,8 +75,8 @@ document.getElementById("gerar").onclick=()=>{
  const erro=document.getElementById("erro");
  if(!tipo||!modelo||!problema||!nome||!horario){erro.style.display="block";window.scrollTo({top:0,behavior:"smooth"});return;}
  erro.style.display="none";
- const numero="PH-"+Date.now().toString().slice(-6);
- const linhas=[["Número",numero],["Nome",nome],["Aparelho",tipo+" — "+modelo],["Problema",problema],["Horário",horario]];
+ const agora=new Date(); const numero="OS "+agora.getFullYear()+String(agora.getMonth()+1).padStart(2,"0")+String(agora.getDate()).padStart(2,"0")+"-"+String(agora.getHours()).padStart(2,"0")+String(agora.getMinutes()).padStart(2,"0")+String(agora.getSeconds()).padStart(2,"0");
+ const linhas=[["Ordem de serviço",numero],["Nome",nome],["Aparelho",tipo+" — "+modelo],["Problema",problema],["Horário",horario]];
  document.getElementById("texto").innerHTML=linhas.map(l=>"<p><strong>"+l[0]+":</strong> "+l[1]+"</p>").join("");
  const comp=document.getElementById("comprovante"); comp.style.display="block";
  comp.scrollIntoView({behavior:"smooth"});
