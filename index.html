@@ -52,7 +52,8 @@ footer{text-align:center;color:#5d6b82;padding:18px;font-size:14px}
 </div>
 
 <div class="card" id="comprovante"><h2>Comprovante do orçamento</h2><div id="texto"></div>
-<p>Guarde este número. O valor é confirmado conforme o modelo, com garantia de 90 dias no serviço.</p></div>
+<p>Guarde este número. O valor é confirmado conforme o modelo, com garantia de 90 dias no serviço.</p>
+<button class="enviar" id="pdf" style="background:#1E4ED8">Baixar orçamento em PDF</button></div>
 
 <footer><strong>PHassistênciatec</strong><br/>
 Celulares e tablets • Limpeza e troca de peças<br/>
@@ -81,5 +82,17 @@ document.getElementById("gerar").onclick=()=>{
  comp.scrollIntoView({behavior:"smooth"});
  const msg="Olá! Quero um orçamento.\n"+linhas.map(l=>l[0]+": "+l[1]).join("\n");
  setTimeout(()=>window.open("https://wa.me/5511940430139?text="+encodeURIComponent(msg),"_blank"),900);
+ document.getElementById("pdf").onclick=()=>{
+  const data=new Date().toLocaleDateString("pt-BR");
+  const w=window.open("","_blank");
+  w.document.write("<html><head><title>Orçamento "+numero+"</title><style>body{font-family:Arial,sans-serif;color:#17233b;margin:40px}h1{color:#1E4ED8;font-size:22px}table{width:100%;border-collapse:collapse;margin:20px 0}td{border:1px solid #dbe3f0;padding:10px}td:first-child{font-weight:bold;width:35%;background:#f3f6fd}.rodape{color:#5d6b82;font-size:13px;margin-top:30px}</style></head><body>"
+  +"<h1>PHassistênciatec — Solicitação de orçamento</h1>"
+  +"<p>Número: <strong>"+numero+"</strong> &nbsp; Data: "+data+"</p>"
+  +"<table>"+linhas.map(l=>"<tr><td>"+l[0]+"</td><td>"+l[1]+"</td></tr>").join("")+"</table>"
+  +"<p>O valor do serviço é confirmado após análise do modelo e do defeito, com orçamento prévio aprovado pelo cliente antes de qualquer serviço. Garantia de 90 dias no serviço realizado. Peça original ou premium compatível, sempre informada antes da troca.</p>"
+  +"<p class=rodape>PHassistênciatec • Celulares e tablets • Limpeza e troca de peças<br>Baronesa, Osasco/SP — atendimento presencial com agendamento<br>Seg a Sáb 8h–18h • Dom 8h–12h • WhatsApp (11) 94043-0139<br>Pagamento: Pix, dinheiro, débito e crédito</p>"
+  +"</body></html>");
+  w.document.close(); w.focus(); setTimeout(()=>w.print(),400);
+ };
 };
 </script></body></html>
